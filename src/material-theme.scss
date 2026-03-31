@@ -1,0 +1,28 @@
+// 1. O @use DEVE ser a primeira instrução (comentários são permitidos acima)
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  // 2. Mixin para definir o tema Material 3
+  @include mat.theme((
+    color: (
+      primary: mat.$magenta-palette,
+      tertiary: mat.$violet-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Define o esquema de cores claro por padrão
+  color-scheme: light;
+
+  // Usa as variáveis de sistema do Angular Material para cores e fontes
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  margin: 0;
+  height: 100%;
+}
